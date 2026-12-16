@@ -32,8 +32,7 @@ TaskFlow-Kanban/
 ## 🚀 Getting Started
 
 1. Clone this repository:
-
-   `git clone YOUR_REPOSITORY_URL`
+git clone https://github.com/TamannaMittal/TaskFlow-Kanban.git
 
 2. Open the project folder.
 3. Open `index.html` in your browser.
