@@ -1,7 +1,9 @@
 
-/* =====================================
-   1. GLOBAL RESET & THEME
-===================================== */
+/* =========================================
+   TASKFLOW — PROFESSIONAL SAAS DASHBOARD
+========================================= */
+
+/* 1. GLOBAL RESET */
 
 * {
     margin: 0;
@@ -11,14 +13,24 @@
 
 :root {
     --primary: #7963df;
-    --primary-light: #eeeaff;
-    --dark: #211e35;
-    --text: #343149;
+    --primary-dark: #634dc6;
+    --primary-light: #f0edff;
+
+    --dark: #242139;
+    --text: #39364f;
     --muted: #9290a5;
-    --background: #f7f7fb;
+
+    --background: #f7f8fc;
     --white: #ffffff;
-    --border: #ecebf2;
+    --border: #ececf3;
+
+    --purple-bg: #f3efff;
+    --blue-bg: #eff6ff;
+    --green-bg: #edf8f1;
+    --orange-bg: #fff5eb;
+
     --shadow: 0 4px 20px rgba(35, 30, 70, 0.04);
+    --shadow-hover: 0 10px 28px rgba(35, 30, 70, 0.09);
 }
 
 body {
@@ -26,11 +38,11 @@ body {
     background: var(--background);
     color: var(--text);
     min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-button,
-input,
-select {
+button, input, select {
     font: inherit;
 }
 
@@ -43,20 +55,14 @@ a {
     color: inherit;
 }
 
-
-/* =====================================
-   2. DASHBOARD LAYOUT
-===================================== */
+/* 2. DASHBOARD */
 
 .dashboard {
     display: flex;
     min-height: 100vh;
 }
 
-
-/* =====================================
-   3. SIDEBAR
-===================================== */
+/* 3. SIDEBAR */
 
 .sidebar {
     width: 255px;
@@ -77,38 +83,40 @@ a {
 }
 
 .brand-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--primary);
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #927df0, #6851d3);
     color: white;
-    border-radius: 12px;
+    border-radius: 13px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     font-size: 18px;
+    box-shadow: 0 5px 14px rgba(121, 99, 223, 0.2);
 }
 
 .brand h2 {
     font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.8px;
+    color: var(--dark);
 }
 
 .workspace {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 15px;
-    background: #f8f7fc;
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    padding: 14px;
+    background: #faf9ff;
+    border: 1px solid #eeebfa;
+    border-radius: 13px;
     margin-bottom: 35px;
 }
 
 .workspace-icon {
-    width: 38px;
-    height: 38px;
-    background: var(--primary-light);
+    width: 39px;
+    height: 39px;
+    background: #ebe5ff;
     color: var(--primary);
     display: flex;
     align-items: center;
@@ -118,7 +126,7 @@ a {
 
 .workspace h4 {
     font-size: 13px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .workspace p {
@@ -126,11 +134,17 @@ a {
     color: var(--muted);
 }
 
+.workspace > .fa-chevron-down {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--muted);
+}
+
 .section-title {
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: var(--muted);
+    color: #a19eb0;
     margin: 0 0 15px 10px;
 }
 
@@ -144,7 +158,7 @@ a {
     display: flex;
     align-items: center;
     gap: 13px;
-    padding: 13px 14px;
+    padding: 12px 14px;
     border-radius: 10px;
     color: #77758a;
     font-size: 13px;
@@ -158,19 +172,21 @@ a {
 }
 
 .nav-link:hover {
-    background: #f5f3ff;
+    background: #f6f3ff;
     color: var(--primary);
+    transform: translateX(3px);
 }
 
 .nav-link.active {
-    background: var(--primary-light);
+    background: #f0edff;
     color: var(--primary);
     font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--primary);
 }
 
 .sidebar-bottom {
     margin-top: auto;
-    padding-top: 25px;
+    padding-top: 24px;
     border-top: 1px solid var(--border);
 }
 
@@ -185,18 +201,18 @@ a {
 .top-avatar {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, #a18af5, #6851d1);
+    background: linear-gradient(135deg, #a58cf5, #7056d8);
     color: white;
     border-radius: 50%;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     font-weight: 700;
 }
 
 .profile h4 {
     font-size: 13px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .profile p {
@@ -204,21 +220,19 @@ a {
     font-size: 11px;
 }
 
-
-/* =====================================
-   4. MAIN CONTENT
-===================================== */
+/* 4. MAIN CONTENT */
 
 .main-content {
     flex: 1;
     min-width: 0;
-    padding: 0 35px;
+    max-width: 100%;
+    padding: 0 40px;
+    background:
+        radial-gradient(circle at 90% 3%, #f0edff 0, transparent 23%),
+        var(--background);
 }
 
-
-/* =====================================
-   5. TOPBAR
-===================================== */
+/* 5. TOPBAR */
 
 .topbar {
     min-height: 85px;
@@ -229,14 +243,27 @@ a {
 }
 
 .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: 13px;
     color: var(--muted);
+}
+
+.breadcrumb i {
+    font-size: 10px;
+    color: #c3bfd1;
+}
+
+.breadcrumb strong {
+    color: var(--dark);
+    font-weight: 600;
 }
 
 .topbar-right {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
 }
 
 .search-box {
@@ -245,10 +272,16 @@ a {
     gap: 10px;
     background: white;
     border: 1px solid var(--border);
-    padding: 11px 15px;
+    padding: 10px 14px;
     border-radius: 10px;
     width: 230px;
     color: var(--muted);
+    transition: 0.25s ease;
+}
+
+.search-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(121, 99, 223, 0.08);
 }
 
 .search-box input {
@@ -267,32 +300,38 @@ a {
     border-radius: 10px;
     color: var(--text);
     font-size: 16px;
+    transition: 0.25s ease;
 }
 
+.icon-button:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: #ded5ff;
+}
 
-/* =====================================
-   6. WELCOME SECTION
-===================================== */
+/* 6. WELCOME SECTION */
 
 .welcome-section {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 35px 0;
+    margin: 40px 0 35px;
 }
 
 .welcome-label {
     color: var(--primary);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
+    letter-spacing: 1.8px;
+    margin-bottom: 9px;
 }
 
 .welcome-section h1 {
-    font-size: 27px;
-    letter-spacing: -0.8px;
-    margin-bottom: 9px;
+    color: var(--dark);
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
 }
 
 .welcome-text {
@@ -301,11 +340,11 @@ a {
 }
 
 .primary-button {
-    background: var(--primary);
+    background: linear-gradient(135deg, #8872ec, #6d57d5);
     color: white;
     border: none;
-    border-radius: 9px;
-    padding: 13px 19px;
+    border-radius: 10px;
+    padding: 13px 20px;
     font-size: 12px;
     font-weight: 600;
     display: inline-flex;
@@ -313,79 +352,98 @@ a {
     justify-content: center;
     gap: 9px;
     transition: 0.25s ease;
+    box-shadow: 0 5px 14px rgba(121, 99, 223, 0.18);
 }
 
 .primary-button:hover {
-    background: #634dc6;
+    background: linear-gradient(135deg, #755cdd, #5e49c5);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(121, 99, 223, 0.2);
+    box-shadow: 0 8px 20px rgba(121, 99, 223, 0.23);
 }
 
-
-/* =====================================
-   7. STATISTICS CARDS
-===================================== */
+/* 7. STATISTICS */
 
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
-    margin-bottom: 38px;
+    margin-bottom: 40px;
 }
 
 .stat-card {
-    background: var(--white);
-    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    background: white;
+    padding: 23px;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 16px;
     box-shadow: var(--shadow);
-    transition: 0.25s ease;
+    transition: 0.3s ease;
+}
+
+.stat-card:nth-child(1) {
+    background: linear-gradient(145deg, white, #f5f1ff);
+}
+
+.stat-card:nth-child(2) {
+    background: linear-gradient(145deg, white, #fff5eb);
+}
+
+.stat-card:nth-child(3) {
+    background: linear-gradient(145deg, white, #eef6ff);
+}
+
+.stat-card:nth-child(4) {
+    background: linear-gradient(145deg, white, #edfaf3);
 }
 
 .stat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(35, 30, 70, 0.08);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
 }
 
 .stat-icon {
-    width: 42px;
-    height: 42px;
+    width: 43px;
+    height: 43px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    border-radius: 11px;
-    margin-bottom: 17px;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 16px;
 }
 
 .purple {
-    background: #eeeaff;
-    color: #7963df;
+    background: #e9e1ff;
+    color: #795fe0;
 }
 
 .orange {
-    background: #fff0e3;
-    color: #e99a49;
+    background: #ffead8;
+    color: #e99543;
 }
 
 .blue {
-    background: #e8f2ff;
-    color: #5095e6;
+    background: #deedff;
+    color: #498de0;
 }
 
 .green {
-    background: #e5f7ee;
-    color: #3eaa77;
+    background: #dcf5e7;
+    color: #36a873;
 }
 
 .stat-card p {
     color: var(--muted);
     font-size: 12px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
 }
 
 .stat-card h2 {
-    font-size: 27px;
-    margin-bottom: 8px;
+    color: var(--dark);
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 7px;
 }
 
 .stat-card span {
@@ -393,10 +451,7 @@ a {
     color: var(--muted);
 }
 
-
-/* =====================================
-   8. KANBAN SECTION
-===================================== */
+/* 8. KANBAN SECTION */
 
 .kanban-section {
     margin-bottom: 35px;
@@ -406,12 +461,15 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 22px;
+    margin-bottom: 23px;
 }
 
 .section-heading h2 {
-    font-size: 20px;
-    margin-bottom: 7px;
+    color: var(--dark);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
 }
 
 .section-heading p {
@@ -420,26 +478,27 @@ a {
 }
 
 .board-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 9px 14px;
-    background: var(--primary-light);
-    color: var(--primary);
-    border-radius: 8px;
+    background: #eee9ff;
+    color: #765dd9;
+    border: 1px solid #e0d8ff;
+    border-radius: 9px;
     font-size: 11px;
     font-weight: 600;
 }
 
-
-/* =====================================
-   9. TASK FORM
-===================================== */
+/* 9. TASK FORM */
 
 .task-form {
     display: flex;
     gap: 12px;
     background: white;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
+    border-radius: 14px;
+    padding: 17px;
     margin-bottom: 22px;
     box-shadow: var(--shadow);
 }
@@ -448,11 +507,12 @@ a {
 .task-form select {
     padding: 12px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
     outline: none;
-    background: white;
+    background: #fafafe;
     color: var(--text);
     font-size: 12px;
+    transition: 0.25s ease;
 }
 
 .task-form input {
@@ -468,12 +528,10 @@ a {
 .task-form input:focus,
 .task-form select:focus {
     border-color: var(--primary);
+    background: white;
 }
 
-
-/* =====================================
-   10. KANBAN BOARD
-===================================== */
+/* 10. KANBAN BOARD */
 
 .kanban-board {
     display: grid;
@@ -482,30 +540,79 @@ a {
 }
 
 .column {
-    background: #f0eff6;
-    padding: 16px;
-    border-radius: 13px;
-    min-height: 330px;
+    padding: 18px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    min-height: 350px;
+    transition: 0.25s ease;
+}
+
+.kanban-board .column:nth-child(1) {
+    background: #f1edff;
+    border-color: #e7e0ff;
+}
+
+.kanban-board .column:nth-child(2) {
+    background: #edf5ff;
+    border-color: #deebff;
+}
+
+.kanban-board .column:nth-child(3) {
+    background: #eaf7f0;
+    border-color: #dcefe3;
 }
 
 .column-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 17px;
+    margin-bottom: 19px;
 }
 
 .column-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--dark);
     font-size: 14px;
+    font-weight: 700;
+}
+
+.column-header h3 i {
+    font-size: 12px;
+}
+
+.kanban-board .column:nth-child(1) .column-header h3 i {
+    color: #856be7;
+}
+
+.kanban-board .column:nth-child(2) .column-header h3 i {
+    color: #4d91df;
+}
+
+.kanban-board .column:nth-child(3) .column-header h3 i {
+    color: #3ba978;
 }
 
 .task-count {
     background: white;
-    padding: 6px 10px;
+    border: 1px solid #eae7f5;
+    padding: 5px 10px;
     border-radius: 8px;
-    color: var(--primary);
     font-size: 11px;
     font-weight: 700;
+}
+
+.kanban-board .column:nth-child(1) .task-count {
+    color: #795fe0;
+}
+
+.kanban-board .column:nth-child(2) .task-count {
+    color: #498de0;
+}
+
+.kanban-board .column:nth-child(3) .task-count {
+    color: #36a873;
 }
 
 .task-list {
@@ -514,60 +621,60 @@ a {
     gap: 13px;
 }
 
-
-/* =====================================
-   11. TASK CARDS
-===================================== */
+/* 11. TASK CARDS */
 
 .task-card {
     background: white;
-    border: 1px solid var(--border);
-    padding: 17px;
-    border-radius: 11px;
-    box-shadow: 0 2px 8px rgba(30, 25, 60, 0.025);
+    border: 1px solid #eeedf4;
+    padding: 19px;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(30, 25, 60, 0.035);
     transition: 0.25s ease;
 }
 
 .task-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(30, 25, 60, 0.07);
+    transform: translateY(-4px);
+    border-color: #d8d0fa;
+    box-shadow: 0 10px 25px rgba(105, 82, 190, 0.09);
 }
 
 .priority {
     display: inline-block;
-    padding: 6px 9px;
+    padding: 5px 9px;
     border-radius: 6px;
     font-size: 10px;
     font-weight: 600;
-    margin-bottom: 13px;
+    margin-bottom: 12px;
 }
 
 .priority-high {
-    background: #ffe9e9;
-    color: #db5555;
+    background: #ffe6e6;
+    color: #d95757;
 }
 
 .priority-medium {
-    background: #fff2df;
-    color: #ca923e;
+    background: #fff0d9;
+    color: #c58a32;
 }
 
 .priority-low {
-    background: #e5f6ed;
-    color: #36966a;
+    background: #def5e8;
+    color: #32996a;
 }
 
 .task-card h4 {
+    color: #302c45;
     font-size: 13px;
+    font-weight: 700;
     margin-bottom: 9px;
     line-height: 1.5;
 }
 
 .task-card p {
-    color: var(--muted);
+    color: #858298;
     font-size: 11px;
-    line-height: 1.7;
-    margin-bottom: 18px;
+    line-height: 1.8;
+    margin-bottom: 17px;
 }
 
 .task-footer {
@@ -580,30 +687,42 @@ a {
     font-size: 10px;
 }
 
-.task-footer i {
-    margin-right: 5px;
+.task-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
 }
 
-
-/* =====================================
-   12. FOOTER
-===================================== */
+/* 12. FOOTER */
 
 .app-footer {
     border-top: 1px solid var(--border);
     text-align: center;
-    padding: 22px;
-    color: var(--muted);
+    padding: 23px 10px;
+    color: #a09db0;
     font-size: 11px;
 }
 
+/* 13. ACCESSIBILITY */
 
-/* =====================================
-   13. RESPONSIVE DESIGN
-===================================== */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(121, 99, 223, 0.3);
+    outline-offset: 3px;
+}
+
+button,
+a,
+.stat-card,
+.task-card {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 14. RESPONSIVE DESIGN */
 
 @media (max-width: 1100px) {
-
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -611,10 +730,13 @@ a {
     .kanban-board {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .main-content {
+        padding: 0 25px;
+    }
 }
 
 @media (max-width: 768px) {
-
     .sidebar {
         width: 75px;
         min-width: 75px;
@@ -657,8 +779,12 @@ a {
         display: none;
     }
 
+    .welcome-section {
+        margin: 30px 0;
+    }
+
     .welcome-section h1 {
-        font-size: 21px;
+        font-size: 23px;
     }
 
     .search-box {
@@ -671,13 +797,12 @@ a {
 }
 
 @media (max-width: 480px) {
-
     .main-content {
         padding: 0 13px;
     }
 
     .stats-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
@@ -685,10 +810,18 @@ a {
         padding: 15px;
     }
 
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
     .welcome-section {
         align-items: flex-start;
         gap: 15px;
         flex-direction: column;
+    }
+
+    .welcome-section h1 {
+        font-size: 20px;
     }
 
     .task-form {
@@ -707,5 +840,13 @@ a {
 
     .topbar-right {
         gap: 8px;
+    }
+
+    .column {
+        padding: 14px;
+    }
+
+    .task-card {
+        padding: 16px;
     }
 }
