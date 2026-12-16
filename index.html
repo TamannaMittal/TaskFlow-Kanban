@@ -1,53 +1,79 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow | Project Management</title>
+
+    <meta name="description" content="TaskFlow is a modern project management dashboard to organize tasks, track progress, and manage your daily workflow.">
+
+    <title>TaskFlow | Project Management Dashboard</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Icons -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- CSS -->
+    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Dashboard Layout -->
+    <!-- =================================
+         DASHBOARD LAYOUT
+    ================================== -->
+
     <div class="dashboard">
 
-        <!-- Sidebar -->
+        <!-- =================================
+             SIDEBAR
+        ================================== -->
+
         <aside class="sidebar">
 
+            <!-- Brand -->
             <div class="brand">
+
                 <div class="brand-icon">
                     <i class="fa-solid fa-layer-group"></i>
                 </div>
+
                 <h2>TaskFlow</h2>
+
             </div>
 
+
+            <!-- Workspace -->
             <div class="workspace">
+
                 <div class="workspace-icon">
                     <i class="fa-solid fa-rocket"></i>
                 </div>
+
                 <div>
                     <h4>My Workspace</h4>
                     <p>Personal Space</p>
                 </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
             </div>
 
+
+            <!-- Navigation -->
             <div class="sidebar-section">
+
                 <p class="section-title">MENU</p>
 
-                <nav class="sidebar-nav">
-                    <a href="#" class="nav-link active">
+                <nav class="sidebar-nav" aria-label="Main navigation">
+
+                    <a href="#" class="nav-link active" aria-current="page">
                         <i class="fa-solid fa-house"></i>
                         <span>Dashboard</span>
                     </a>
@@ -58,12 +84,12 @@
                     </a>
 
                     <a href="#" class="nav-link">
-                        <i class="fa-solid fa-calendar"></i>
+                        <i class="fa-solid fa-calendar-days"></i>
                         <span>Calendar</span>
                     </a>
 
                     <a href="#" class="nav-link">
-                        <i class="fa-solid fa-chart-line"></i>
+                        <i class="fa-solid fa-chart-pie"></i>
                         <span>Reports</span>
                     </a>
 
@@ -71,125 +97,226 @@
                         <i class="fa-solid fa-gear"></i>
                         <span>Settings</span>
                     </a>
+
                 </nav>
+
             </div>
 
+
+            <!-- Sidebar Bottom -->
             <div class="sidebar-bottom">
+
                 <div class="profile">
+
                     <div class="profile-avatar">T</div>
+
                     <div>
                         <h4>Tamanna</h4>
                         <p>Workspace Owner</p>
                     </div>
+
                 </div>
+
             </div>
 
         </aside>
 
 
-        <!-- Main Content -->
+        <!-- =================================
+             MAIN CONTENT
+        ================================== -->
+
         <main class="main-content">
 
-            <!-- Topbar -->
+
+            <!-- =================================
+                 TOPBAR
+            ================================== -->
+
             <header class="topbar">
 
                 <div class="breadcrumb">
-                    Workspace / Dashboard
+
+                    <span>Workspace</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                    <strong>Dashboard</strong>
+
                 </div>
+
 
                 <div class="topbar-right">
 
+                    <!-- Search -->
                     <div class="search-box">
+
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" placeholder="Search tasks...">
+
+                        <input
+                            type="search"
+                            placeholder="Search tasks..."
+                            aria-label="Search tasks"
+                        >
+
                     </div>
 
-                    <button class="icon-button" aria-label="Notifications">
+
+                    <!-- Notifications -->
+                    <button
+                        class="icon-button"
+                        type="button"
+                        aria-label="Notifications"
+                    >
                         <i class="fa-regular fa-bell"></i>
                     </button>
 
-                    <div class="top-avatar">T</div>
+
+                    <!-- User Avatar -->
+                    <div class="top-avatar" aria-label="User Tamanna">
+                        T
+                    </div>
 
                 </div>
 
             </header>
 
 
-            <!-- Page Heading -->
+            <!-- =================================
+                 WELCOME SECTION
+            ================================== -->
+
             <section class="welcome-section">
 
                 <div>
-                    <p class="welcome-label">WORKSPACE OVERVIEW</p>
+
+                    <p class="welcome-label">
+                        WORKSPACE OVERVIEW
+                    </p>
+
                     <h1>Welcome back, Tamanna! 👋</h1>
+
                     <p class="welcome-text">
                         Here's what's happening with your projects today.
                     </p>
+
                 </div>
 
-                <button class="primary-button">
+
+                <button class="primary-button" type="button">
+
                     <i class="fa-solid fa-plus"></i>
+
                     Add New Task
+
                 </button>
 
             </section>
 
 
-            <!-- Statistics -->
-            <section class="stats-grid">
+            <!-- =================================
+                 STATISTICS
+            ================================== -->
 
+            <section class="stats-grid" aria-label="Task statistics">
+
+
+                <!-- Total Tasks -->
                 <article class="stat-card">
+
                     <div class="stat-icon purple">
                         <i class="fa-solid fa-list-check"></i>
                     </div>
+
                     <p>Total Tasks</p>
+
                     <h2>06</h2>
+
                     <span>Across all columns</span>
+
                 </article>
 
+
+                <!-- To Do -->
                 <article class="stat-card">
+
                     <div class="stat-icon orange">
-                        <i class="fa-solid fa-clock"></i>
+                        <i class="fa-regular fa-clock"></i>
                     </div>
+
                     <p>To Do</p>
+
                     <h2>02</h2>
+
                     <span>Waiting to start</span>
+
                 </article>
 
+
+                <!-- In Progress -->
                 <article class="stat-card">
+
                     <div class="stat-icon blue">
                         <i class="fa-solid fa-spinner"></i>
                     </div>
+
                     <p>In Progress</p>
+
                     <h2>02</h2>
+
                     <span>Currently working</span>
+
                 </article>
 
+
+                <!-- Completed -->
                 <article class="stat-card">
+
                     <div class="stat-icon green">
                         <i class="fa-solid fa-circle-check"></i>
                     </div>
+
                     <p>Completed</p>
+
                     <h2>02</h2>
+
                     <span>Successfully finished</span>
+
                 </article>
 
             </section>
 
 
-            <!-- Kanban Board -->
+            <!-- =================================
+                 KANBAN BOARD SECTION
+            ================================== -->
+
             <section class="kanban-section">
 
+
+                <!-- Board Heading -->
                 <div class="section-heading">
+
                     <div>
+
                         <h2>My Tasks</h2>
-                        <p>Manage and track your daily workflow.</p>
+
+                        <p>
+                            Manage and track your daily workflow.
+                        </p>
+
                     </div>
 
-                    <span class="board-label">Board View</span>
+                    <span class="board-label">
+                        <i class="fa-solid fa-table-columns"></i>
+                        Board View
+                    </span>
+
                 </div>
 
 
-                <div class="task-form">
+                <!-- Task Input Form -->
+                <form class="task-form">
 
                     <input
                         type="text"
@@ -197,119 +324,285 @@
                         aria-label="Task title"
                     >
 
-                    <select aria-label="Select priority">
-                        <option>Select Priority</option>
-                        <option>High</option>
-                        <option>Medium</option>
-                        <option>Low</option>
+                    <select aria-label="Select task priority">
+
+                        <option value="">Select Priority</option>
+
+                        <option value="high">High</option>
+
+                        <option value="medium">Medium</option>
+
+                        <option value="low">Low</option>
+
                     </select>
 
-                    <button class="primary-button">Add Task</button>
+                    <button class="primary-button" type="button">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Task
+                    </button>
 
-                </div>
+                </form>
 
+
+                <!-- =================================
+                     KANBAN COLUMNS
+                ================================== -->
 
                 <div class="kanban-board">
 
-                    <!-- To Do -->
+
+                    <!-- =================================
+                         COLUMN 1: TO DO
+                    ================================== -->
+
                     <div class="column">
 
                         <div class="column-header">
-                            <h3>To Do</h3>
+
+                            <h3>
+                                <i class="fa-regular fa-circle"></i>
+                                To Do
+                            </h3>
+
                             <span class="task-count">02</span>
+
                         </div>
+
 
                         <div class="task-list">
 
+
+                            <!-- Task 1 -->
                             <article class="task-card">
-                                <span class="priority priority-high">High Priority</span>
+
+                                <span class="priority priority-high">
+                                    High Priority
+                                </span>
+
                                 <h4>Design Homepage Layout</h4>
-                                <p>Create a modern and responsive homepage design.</p>
+
+                                <p>
+                                    Create a modern and responsive homepage design.
+                                </p>
+
                                 <div class="task-footer">
-                                    <span><i class="fa-regular fa-calendar"></i> Dec 18, 2026</span>
-                                    <span>01/03</span>
+
+                                    <span>
+                                        <i class="fa-regular fa-calendar"></i>
+                                        Dec 18, 2026
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-list-check"></i>
+                                        01/03
+                                    </span>
+
                                 </div>
+
                             </article>
 
+
+                            <!-- Task 2 -->
                             <article class="task-card">
-                                <span class="priority priority-medium">Medium Priority</span>
+
+                                <span class="priority priority-medium">
+                                    Medium Priority
+                                </span>
+
                                 <h4>Prepare Documentation</h4>
-                                <p>Write project documentation and requirements.</p>
+
+                                <p>
+                                    Write project documentation and requirements.
+                                </p>
+
                                 <div class="task-footer">
-                                    <span><i class="fa-regular fa-calendar"></i> Dec 20, 2026</span>
-                                    <span>00/02</span>
+
+                                    <span>
+                                        <i class="fa-regular fa-calendar"></i>
+                                        Dec 20, 2026
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-list-check"></i>
+                                        00/02
+                                    </span>
+
                                 </div>
+
                             </article>
 
                         </div>
+
                     </div>
 
 
-                    <!-- In Progress -->
+                    <!-- =================================
+                         COLUMN 2: IN PROGRESS
+                    ================================== -->
+
                     <div class="column">
 
                         <div class="column-header">
-                            <h3>In Progress</h3>
+
+                            <h3>
+                                <i class="fa-solid fa-spinner"></i>
+                                In Progress
+                            </h3>
+
                             <span class="task-count">02</span>
+
                         </div>
+
 
                         <div class="task-list">
 
+
+                            <!-- Task 3 -->
                             <article class="task-card">
-                                <span class="priority priority-high">High Priority</span>
+
+                                <span class="priority priority-high">
+                                    High Priority
+                                </span>
+
                                 <h4>Build Navigation Bar</h4>
-                                <p>Create a clean navigation system for the website.</p>
+
+                                <p>
+                                    Create a clean navigation system for the website.
+                                </p>
+
                                 <div class="task-footer">
-                                    <span><i class="fa-regular fa-calendar"></i> Dec 17, 2026</span>
-                                    <span>02/04</span>
+
+                                    <span>
+                                        <i class="fa-regular fa-calendar"></i>
+                                        Dec 17, 2026
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-list-check"></i>
+                                        02/04
+                                    </span>
+
                                 </div>
+
                             </article>
 
+
+                            <!-- Task 4 -->
                             <article class="task-card">
-                                <span class="priority priority-low">Low Priority</span>
+
+                                <span class="priority priority-low">
+                                    Low Priority
+                                </span>
+
                                 <h4>Learn CSS Grid</h4>
-                                <p>Practice modern layouts using CSS Grid.</p>
+
+                                <p>
+                                    Practice modern layouts using CSS Grid.
+                                </p>
+
                                 <div class="task-footer">
-                                    <span><i class="fa-regular fa-calendar"></i> Dec 21, 2026</span>
-                                    <span>01/02</span>
+
+                                    <span>
+                                        <i class="fa-regular fa-calendar"></i>
+                                        Dec 21, 2026
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-list-check"></i>
+                                        01/02
+                                    </span>
+
                                 </div>
+
                             </article>
 
                         </div>
+
                     </div>
 
 
-                    <!-- Done -->
+                    <!-- =================================
+                         COLUMN 3: DONE
+                    ================================== -->
+
                     <div class="column">
 
                         <div class="column-header">
-                            <h3>Done</h3>
+
+                            <h3>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Done
+                            </h3>
+
                             <span class="task-count">02</span>
+
                         </div>
+
 
                         <div class="task-list">
 
+
+                            <!-- Task 5 -->
                             <article class="task-card">
-                                <span class="priority priority-low">Low Priority</span>
+
+                                <span class="priority priority-low">
+                                    Low Priority
+                                </span>
+
                                 <h4>Create Project Folder</h4>
-                                <p>Set up the project structure and files.</p>
+
+                                <p>
+                                    Set up the project structure and files.
+                                </p>
+
                                 <div class="task-footer">
-                                    <span><i class="fa-regular fa-calendar"></i> Completed</span>
-                                    <span>03/03</span>
+
+                                    <span>
+                                        <i class="fa-solid fa-check"></i>
+                                        Completed
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-list-check"></i>
+                                        03/03
+                                    </span>
+
                                 </div>
+
                             </article>
 
+
+                            <!-- Task 6 -->
                             <article class="task-card">
-                                <span class="priority priority-medium">Medium Priority</span>
+
+                                <span class="priority priority-medium">
+                                    Medium Priority
+                                </span>
+
                                 <h4>Set Up HTML Structure</h4>
-                                <p>Build the basic semantic HTML structure.</p>
+
+                                <p>
+                                    Build the basic semantic HTML structure.
+                                </p>
+
                                 <div class="task-footer">
-                                    <span><i class="fa-regular fa-calendar"></i> Completed</span>
-                                    <span>02/02</span>
+
+                                    <span>
+                                        <i class="fa-solid fa-check"></i>
+                                        Completed
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-list-check"></i>
+                                        02/02
+                                    </span>
+
                                 </div>
+
                             </article>
 
                         </div>
+
                     </div>
 
                 </div>
@@ -317,14 +610,26 @@
             </section>
 
 
-            <!-- Footer -->
+            <!-- =================================
+                 FOOTER
+            ================================== -->
+
             <footer class="app-footer">
-                <p>© 2026 TaskFlow. Built with HTML & CSS.</p>
+
+                <p>
+                    © 2026 TaskFlow. Built with HTML & CSS.
+                </p>
+
             </footer>
+
 
         </main>
 
     </div>
+
+
+    <!-- JavaScript (Week 2 onwards) -->
+    <script src="script.js"></script>
 
 </body>
 </html>
