@@ -7,7 +7,7 @@ A modern and responsive Kanban task management dashboard built using HTML and CS
 - Task statistics cards
 - Three-column Kanban board
 - Task priority indicators
-- Responsive layout for mobile, tablet and desktop
+- Responsive layout for mobile, tablet, and desktop
 - Interactive hover effects
 
 ## 🛠️ Technologies Used
@@ -18,6 +18,13 @@ A modern and responsive Kanban task management dashboard built using HTML and CS
 - Media Queries
 - Font Awesome
 
+## 📸 Screenshots
+### Dashboard Overview
+![TaskFlow Dashboard](screenshots/dashboard.png)
+
+### Kanban Board
+![TaskFlow Kanban Board](screenshots/kanban-board.png)
+
 ## 📁 Project Structure
 
 ```text
@@ -26,13 +33,20 @@ TaskFlow-Kanban/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── README.md
+│
+└── screenshots/
+    ├── dashboard.png
+    └── kanban-board.png
 ```
 
 ## 🚀 Getting Started
 
 1. Clone this repository:
-git clone https://github.com/TamannaMittal/TaskFlow-Kanban.git
+
+   ```bash
+   git clone https://github.com/TamannaMittal/TaskFlow-Kanban.git
+   ```
 
 2. Open the project folder.
 3. Open `index.html` in your browser.
