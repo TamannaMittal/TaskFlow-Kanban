@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="TaskFlow - Organize tasks, manage projects and track your productivity.">
+
+    <title>TaskFlow | Workspace Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#" class="brand" aria-label="TaskFlow home">
+            <div class="brand-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="#" class="nav-link active" aria-label="Dashboard" title="Dashboard">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="#tasks" class="nav-link" aria-label="My Tasks" title="My Tasks">
+                <i class="fa-solid fa-list-check"></i>
+            </a>
+
+            <a href="#progress" class="nav-link" aria-label="Progress" title="Progress">
+                <i class="fa-solid fa-chart-simple"></i>
+            </a>
+
+            <a href="#activity" class="nav-link" aria-label="Activity" title="Activity">
+                <i class="fa-regular fa-clock"></i>
+            </a>
+
+            <a href="#" class="nav-link" aria-label="Settings" title="Settings">
+                <i class="fa-solid fa-gear"></i>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-avatar">T</div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP NAVIGATION -->
+        <header class="topbar">
+
+            <div class="topbar-brand">
+                <span class="mobile-brand">TaskFlow</span>
+                <span class="topbar-label">Workspace / Dashboard</span>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="search"
+                        placeholder="Search tasks..."
+                        aria-label="Search tasks"
+                    >
+                </div>
+
+                <button class="icon-button" type="button" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="user-profile">
+                    <div class="top-avatar">T</div>
+                    <div class="user-info">
+                        <strong>Tamanna</strong>
+                        <span>Workspace Owner</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+
+                <div>
+                    <p class="eyebrow">WORKSPACE OVERVIEW</p>
+                    <h1>Good to see you, Tamanna!</h1>
+                    <p class="welcome-text">
+                        Here's an overview of your tasks and progress.
+                    </p>
+                </div>
+
+                <a href="#task-title" class="primary-button">
+                    <i class="fa-solid fa-plus"></i>
+                    New Task
+                </a>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid" aria-label="Task statistics">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <span class="stat-caption">All tasks</span>
+                    </div>
+
+                    <h2 id="total-count">03</h2>
+                    <p>Total Tasks</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <span class="stat-caption">Pending</span>
+                    </div>
+
+                    <h2 id="todo-stat">01</h2>
+                    <p>To Do</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-spinner"></i>
+                        </div>
+                        <span class="stat-caption">Active</span>
+                    </div>
+
+                    <h2 id="doing-stat">01</h2>
+                    <p>In Progress</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="stat-caption">Finished</span>
+                    </div>
+
+                    <h2 id="done-stat">01</h2>
+                    <p>Completed</p>
+                </article>
+
+            </section>
+
+            <!-- TASK WORKSPACE -->
+            <section class="kanban-section" id="tasks">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">YOUR WORKSPACE</p>
+                        <h2>My Tasks</h2>
+                        <p class="section-description">
+                            Keep track of your work and stay organized.
+                        </p>
+                    </div>
+
+                    <span class="board-label">
+                        <i class="fa-solid fa-table-columns"></i>
+                        Board View
+                    </span>
+
+                </div>
+
+                <!-- ADD TASK FORM -->
+                <form class="task-form" id="task-form">
+
+                    <div class="task-input-wrap">
+                        <i class="fa-regular fa-pen-to-square"></i>
+
+                        <input
+                            type="text"
+                            id="task-title"
+                            placeholder="What needs to be done?"
+                            aria-label="Task title"
+                            maxlength="120"
+                            required
+                        >
+                    </div>
+
+                    <select id="task-priority" aria-label="Select task priority" required>
+                        <option value="">Priority</option>
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+
+                    <button class="primary-button add-button" type="submit">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Task
+                    </button>
+
+                </form>
+
+                <!-- KANBAN BOARD -->
+                <div class="kanban-board">
+
+                    <!-- TO DO -->
+                    <section class="column">
+
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="status-dot todo-dot"></span>
+                                <h3>To Do</h3>
+                            </div>
+
+                            <span class="task-count" id="todo-count">00</span>
+                        </div>
+
+                        <div class="task-list" id="todo-tasks"></div>
+
+                    </section>
+
+                    <!-- IN PROGRESS -->
+                    <section class="column">
+
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="status-dot doing-dot"></span>
+                                <h3>In Progress</h3>
+                            </div>
+
+                            <span class="task-count" id="doing-count">00</span>
+                        </div>
+
+                        <div class="task-list" id="doing-tasks"></div>
+
+                    </section>
+
+                    <!-- DONE -->
+                    <section class="column">
+
+                        <div class="column-header">
+                            <div class="column-title">
+                                <span class="status-dot done-dot"></span>
+                                <h3>Completed</h3>
+                            </div>
+
+                            <span class="task-count" id="done-count">00</span>
+                        </div>
+
+                        <div class="task-list" id="done-tasks"></div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+            <!-- BOTTOM DASHBOARD -->
+            <section class="bottom-grid" id="progress">
+
+               
+<article class="info-card progress-card">
+
+    <div class="info-card-heading">
+        <div>
+            <p class="eyebrow">PERFORMANCE</p>
+            <h3>Task Completion</h3>
+            <p class="section-description">
+                Your overall task distribution.
+            </p>
+        </div>
+
+        <i class="fa-solid fa-chart-pie"></i>
+    </div>
+
+    <div class="chart-container">
+
+        <div class="donut-chart" id="completion-chart">
+            <div class="chart-center">
+                <strong id="completion-rate">0%</strong>
+                <span>Completed</span>
+            </div>
+        </div>
+
+        <div class="chart-legend">
+
+            <div class="legend-item">
+                <span class="legend-label">
+                    <span class="legend-dot todo-dot"></span>
+                    To Do
+                </span>
+                <strong id="chart-todo">00</strong>
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-label">
+                    <span class="legend-dot doing-dot"></span>
+                    In Progress
+                </span>
+                <strong id="chart-doing">00</strong>
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-label">
+                    <span class="legend-dot done-dot"></span>
+                    Completed
+                </span>
+                <strong id="chart-done">00</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="card-note">
+        Keep moving forward, one task at a time.
+    </p>
+
+</article>
+
+
+                <article class="info-card activity-card" id="activity">
+
+                    <div class="info-card-heading">
+                        <div>
+                            <p class="eyebrow">WORKSPACE</p>
+                            <h3>Quick Overview</h3>
+                        </div>
+
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <div class="overview-row">
+                        <span><i class="overview-dot todo-dot"></i> Tasks waiting</span>
+                        <strong id="overview-todo">01</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <span><i class="overview-dot doing-dot"></i> Tasks active</span>
+                        <strong id="overview-doing">01</strong>
+                    </div>
+
+                    <div class="overview-row">
+                        <span><i class="overview-dot done-dot"></i> Tasks completed</span>
+                        <strong id="overview-done">01</strong>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+                <span>© 2026 TaskFlow</span>
+                <span>Designed to keep your work organized.</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
