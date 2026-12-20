@@ -56,6 +56,7 @@ A modern and responsive Kanban task management dashboard built using HTML, CSS, 
 
 ## 📁 Project Structure
 
+```text
 TaskFlow-Kanban/
 │
 ├── index.html
@@ -70,9 +71,10 @@ TaskFlow-Kanban/
     ├── add-task.png
     ├── task-management.png
     └── delete-task.png
-
+```
 
 ## 🚀 Getting Started
+
 1. Clone this repository:
 
    ```bash
