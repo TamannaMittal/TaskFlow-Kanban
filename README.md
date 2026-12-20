@@ -44,15 +44,14 @@ A modern and responsive Kanban task management dashboard built using HTML, CSS, 
 
 ### Week 2 – Add Task
 
-![Add Task](screenshots/add-task.png)
+![Add Task](screenshots/add%20task.png)
 
 ### Week 2 – Task Management
 
-![Task Management](screenshots/task-management.png)
-
+![Task Management](screenshots/task%20management.png)
 ### Week 2 – Delete Task
 
-![Delete Task](screenshots/delete-task.png)
+![Delete Task](screenshots/delete%20task.png)
 
 ## 📁 Project Structure
 
