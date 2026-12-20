@@ -1,11 +1,17 @@
 # TaskFlow – Kanban Task Management Dashboard
-A modern and responsive Kanban task management dashboard built using HTML and CSS. TaskFlow provides a clean workspace to organize tasks, track progress, and manage daily activities.
+A modern and responsive Kanban task management dashboard built using HTML, CSS, and JavaScript. TaskFlow provides an interactive workspace to organize tasks, track progress, and manage daily activities efficiently.
 
 ## ✨ Features
 - Clean and professional dashboard UI
 - Sidebar navigation
 - Task statistics cards
-- Three-column Kanban board
+- Three-column Kanban board (To Do, In Progress, Done)
+- Dynamic task rendering using JavaScript arrays
+- Add new tasks dynamically
+- Edit existing tasks
+- Move tasks between Kanban columns
+- Delete tasks with confirmation
+- Dynamic column task counters
 - Task priority indicators
 - Responsive layout for mobile, tablet, and desktop
 - Interactive hover effects
@@ -13,21 +19,43 @@ A modern and responsive Kanban task management dashboard built using HTML and CS
 ## 🛠️ Technologies Used
 - HTML5
 - CSS3
+- JavaScript (ES6)
+- DOM Manipulation
+- Event Delegation
+- JavaScript Arrays
 - CSS Grid
 - Flexbox
 - Media Queries
 - Font Awesome
 
 ## 📸 Screenshots
+
 ### Dashboard Overview
+
 ![TaskFlow Dashboard](screenshots/dashboard.png)
 
 ### Kanban Board
+
 ![TaskFlow Kanban Board](screenshots/kanban-board.png)
+
+### Week 2 – Dynamic Task Rendering
+
+![Dynamic Rendering](screenshots/dynamic-rendering.png)
+
+### Week 2 – Add Task
+
+![Add Task](screenshots/add-task.png)
+
+### Week 2 – Task Management
+
+![Task Management](screenshots/task-management.png)
+
+### Week 2 – Delete Task
+
+![Delete Task](screenshots/delete-task.png)
 
 ## 📁 Project Structure
 
-```text
 TaskFlow-Kanban/
 │
 ├── index.html
@@ -37,11 +65,14 @@ TaskFlow-Kanban/
 │
 └── screenshots/
     ├── dashboard.png
-    └── kanban-board.png
-```
+    ├── kanban-board.png
+    ├── dynamic-rendering.png
+    ├── add-task.png
+    ├── task-management.png
+    └── delete-task.png
+
 
 ## 🚀 Getting Started
-
 1. Clone this repository:
 
    ```bash
@@ -57,7 +88,7 @@ The dashboard is designed to adapt to different screen sizes, including desktops
 
 ## 👩‍💻 Author
 
-Created as part of a Full Stack Engineering internship project.
+Created as part of a Full Stack Engineer Virtual Internship.
 
 ---
 
