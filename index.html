@@ -12,6 +12,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -77,6 +78,7 @@
 
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
+
                     <input
                         type="search"
                         placeholder="Search tasks..."
@@ -91,10 +93,12 @@
 
                 <div class="user-profile">
                     <div class="top-avatar">T</div>
+
                     <div class="user-info">
                         <strong>Tamanna</strong>
                         <span>Workspace Owner</span>
                     </div>
+
                     <i class="fa-solid fa-chevron-down profile-arrow"></i>
                 </div>
 
@@ -110,7 +114,9 @@
 
                 <div>
                     <p class="eyebrow">WORKSPACE OVERVIEW</p>
+
                     <h1>Good to see you, Tamanna!</h1>
+
                     <p class="welcome-text">
                         Here's an overview of your tasks and progress.
                     </p>
@@ -131,6 +137,7 @@
                         <div class="stat-icon purple">
                             <i class="fa-solid fa-layer-group"></i>
                         </div>
+
                         <span class="stat-caption">All tasks</span>
                     </div>
 
@@ -143,6 +150,7 @@
                         <div class="stat-icon orange">
                             <i class="fa-regular fa-clock"></i>
                         </div>
+
                         <span class="stat-caption">Pending</span>
                     </div>
 
@@ -155,6 +163,7 @@
                         <div class="stat-icon blue">
                             <i class="fa-solid fa-spinner"></i>
                         </div>
+
                         <span class="stat-caption">Active</span>
                     </div>
 
@@ -167,6 +176,7 @@
                         <div class="stat-icon green">
                             <i class="fa-solid fa-circle-check"></i>
                         </div>
+
                         <span class="stat-caption">Finished</span>
                     </div>
 
@@ -183,7 +193,9 @@
 
                     <div>
                         <p class="eyebrow">YOUR WORKSPACE</p>
+
                         <h2>My Tasks</h2>
+
                         <p class="section-description">
                             Keep track of your work and stay organized.
                         </p>
@@ -200,6 +212,7 @@
                 <form class="task-form" id="task-form">
 
                     <div class="task-input-wrap">
+
                         <i class="fa-regular fa-pen-to-square"></i>
 
                         <input
@@ -210,9 +223,14 @@
                             maxlength="120"
                             required
                         >
+
                     </div>
 
-                    <select id="task-priority" aria-label="Select task priority" required>
+                    <select
+                        id="task-priority"
+                        aria-label="Select task priority"
+                        required
+                    >
                         <option value="">Priority</option>
                         <option value="high">High Priority</option>
                         <option value="medium">Medium Priority</option>
@@ -224,7 +242,20 @@
                         Add Task
                     </button>
 
+                    <!-- IMPORT SAMPLE TASKS -->
+                    <button
+                        class="primary-button"
+                        type="button"
+                        id="import-tasks-btn"
+                    >
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                        Import Sample Tasks
+                    </button>
+
                 </form>
+
+                <!-- IMPORT STATUS MESSAGE -->
+                <p id="import-message" role="status" aria-live="polite"></p>
 
                 <!-- KANBAN BOARD -->
                 <div class="kanban-board">
@@ -233,12 +264,14 @@
                     <section class="column">
 
                         <div class="column-header">
+
                             <div class="column-title">
                                 <span class="status-dot todo-dot"></span>
                                 <h3>To Do</h3>
                             </div>
 
                             <span class="task-count" id="todo-count">00</span>
+
                         </div>
 
                         <div class="task-list" id="todo-tasks"></div>
@@ -249,12 +282,14 @@
                     <section class="column">
 
                         <div class="column-header">
+
                             <div class="column-title">
                                 <span class="status-dot doing-dot"></span>
                                 <h3>In Progress</h3>
                             </div>
 
                             <span class="task-count" id="doing-count">00</span>
+
                         </div>
 
                         <div class="task-list" id="doing-tasks"></div>
@@ -265,12 +300,14 @@
                     <section class="column">
 
                         <div class="column-header">
+
                             <div class="column-title">
                                 <span class="status-dot done-dot"></span>
                                 <h3>Completed</h3>
                             </div>
 
                             <span class="task-count" id="done-count">00</span>
+
                         </div>
 
                         <div class="task-list" id="done-tasks"></div>
@@ -284,90 +321,112 @@
             <!-- BOTTOM DASHBOARD -->
             <section class="bottom-grid" id="progress">
 
-               
-<article class="info-card progress-card">
+                <!-- COMPLETION CHART -->
+                <article class="info-card progress-card">
 
-    <div class="info-card-heading">
-        <div>
-            <p class="eyebrow">PERFORMANCE</p>
-            <h3>Task Completion</h3>
-            <p class="section-description">
-                Your overall task distribution.
-            </p>
-        </div>
+                    <div class="info-card-heading">
 
-        <i class="fa-solid fa-chart-pie"></i>
-    </div>
+                        <div>
+                            <p class="eyebrow">PERFORMANCE</p>
+                            <h3>Task Completion</h3>
 
-    <div class="chart-container">
+                            <p class="section-description">
+                                Your overall task distribution.
+                            </p>
+                        </div>
 
-        <div class="donut-chart" id="completion-chart">
-            <div class="chart-center">
-                <strong id="completion-rate">0%</strong>
-                <span>Completed</span>
-            </div>
-        </div>
+                        <i class="fa-solid fa-chart-pie"></i>
 
-        <div class="chart-legend">
+                    </div>
 
-            <div class="legend-item">
-                <span class="legend-label">
-                    <span class="legend-dot todo-dot"></span>
-                    To Do
-                </span>
-                <strong id="chart-todo">00</strong>
-            </div>
+                    <div class="chart-container">
 
-            <div class="legend-item">
-                <span class="legend-label">
-                    <span class="legend-dot doing-dot"></span>
-                    In Progress
-                </span>
-                <strong id="chart-doing">00</strong>
-            </div>
+                        <div class="donut-chart" id="completion-chart">
 
-            <div class="legend-item">
-                <span class="legend-label">
-                    <span class="legend-dot done-dot"></span>
-                    Completed
-                </span>
-                <strong id="chart-done">00</strong>
-            </div>
+                            <div class="chart-center">
+                                <strong id="completion-rate">0%</strong>
+                                <span>Completed</span>
+                            </div>
 
-        </div>
+                        </div>
 
-    </div>
+                        <div class="chart-legend">
 
-    <p class="card-note">
-        Keep moving forward, one task at a time.
-    </p>
+                            <div class="legend-item">
+                                <span class="legend-label">
+                                    <span class="legend-dot todo-dot"></span>
+                                    To Do
+                                </span>
 
-</article>
+                                <strong id="chart-todo">00</strong>
+                            </div>
 
+                            <div class="legend-item">
+                                <span class="legend-label">
+                                    <span class="legend-dot doing-dot"></span>
+                                    In Progress
+                                </span>
 
+                                <strong id="chart-doing">00</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-label">
+                                    <span class="legend-dot done-dot"></span>
+                                    Completed
+                                </span>
+
+                                <strong id="chart-done">00</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p class="card-note">
+                        Keep moving forward, one task at a time.
+                    </p>
+
+                </article>
+
+                <!-- QUICK OVERVIEW -->
                 <article class="info-card activity-card" id="activity">
 
                     <div class="info-card-heading">
+
                         <div>
                             <p class="eyebrow">WORKSPACE</p>
                             <h3>Quick Overview</h3>
                         </div>
 
                         <i class="fa-solid fa-chart-pie"></i>
+
                     </div>
 
                     <div class="overview-row">
-                        <span><i class="overview-dot todo-dot"></i> Tasks waiting</span>
+                        <span>
+                            <i class="overview-dot todo-dot"></i>
+                            Tasks waiting
+                        </span>
+
                         <strong id="overview-todo">01</strong>
                     </div>
 
                     <div class="overview-row">
-                        <span><i class="overview-dot doing-dot"></i> Tasks active</span>
+                        <span>
+                            <i class="overview-dot doing-dot"></i>
+                            Tasks active
+                        </span>
+
                         <strong id="overview-doing">01</strong>
                     </div>
 
                     <div class="overview-row">
-                        <span><i class="overview-dot done-dot"></i> Tasks completed</span>
+                        <span>
+                            <i class="overview-dot done-dot"></i>
+                            Tasks completed
+                        </span>
+
                         <strong id="overview-done">01</strong>
                     </div>
 
@@ -377,8 +436,13 @@
 
             <!-- FOOTER -->
             <footer class="app-footer">
+
                 <span>© 2026 TaskFlow</span>
-                <span>Designed to keep your work organized.</span>
+
+                <span>
+                    Designed to keep your work organized.
+                </span>
+
             </footer>
 
         </div>

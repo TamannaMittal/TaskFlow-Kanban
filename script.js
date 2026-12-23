@@ -1,28 +1,82 @@
 
-// =====================================
-// 1. TASK DATA
-// =====================================
+ // =====================================
+ // 1. TASK DATA + LOCAL STORAGE
+ // =====================================
 
-let tasks = [
-    {
-        id: 1,
-        title: "Complete HTML Structure",
-        priority: "high",
-        status: "todo"
-    },
-    {
-        id: 2,
-        title: "Design Dashboard UI",
-        priority: "medium",
-        status: "doing"
-    },
-    {
-        id: 3,
-        title: "Create README File",
-        priority: "low",
-        status: "done"
+const STORAGE_KEY = "taskflow-tasks";
+
+let tasks = [];
+
+function loadTasks() {
+
+    try {
+
+        const savedTasks = localStorage.getItem(STORAGE_KEY);
+
+        if (savedTasks !== null) {
+
+            tasks = JSON.parse(savedTasks);
+
+            if (!Array.isArray(tasks)) {
+                tasks = [];
+            }
+
+        } else {
+
+            tasks = [
+                {
+                    id: 1,
+                    title: "Complete HTML Structure",
+                    priority: "high",
+                    status: "todo"
+                },
+                {
+                    id: 2,
+                    title: "Design Dashboard UI",
+                    priority: "medium",
+                    status: "doing"
+                },
+                {
+                    id: 3,
+                    title: "Create README File",
+                    priority: "low",
+                    status: "done"
+                }
+            ];
+
+        }
+
+    } catch (error) {
+
+        console.error("Error loading tasks:", error);
+
+        tasks = [];
+
     }
-];
+
+}
+
+function saveTasks() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(tasks)
+        );
+
+    } catch (error) {
+
+        console.error("Error saving tasks:", error);
+
+        alert("Unable to save tasks. Please check your browser storage.");
+
+    }
+
+}
+
+loadTasks();
+
 
 // =====================================
 // 2. BOARD SETTINGS
@@ -37,12 +91,19 @@ const columns = {
 };
 
 const taskForm = document.getElementById("task-form");
+
 const titleInput = document.getElementById("task-title");
+
 const priorityInput = document.getElementById("task-priority");
 
 const searchInput = document.querySelector(".search-box input");
 
 const board = document.querySelector(".kanban-board");
+
+const importButton = document.getElementById("import-tasks-btn");
+
+const importMessage = document.getElementById("import-message");
+
 
 // =====================================
 // 3. CREATE TASK CARD
@@ -51,10 +112,12 @@ const board = document.querySelector(".kanban-board");
 function createTaskCard(task) {
 
     const card = document.createElement("article");
+
     card.className = "task-card";
 
     // Priority
     const priority = document.createElement("span");
+
     priority.className = `priority priority-${task.priority}`;
 
     const priorityNames = {
@@ -63,23 +126,30 @@ function createTaskCard(task) {
         low: "Low Priority"
     };
 
-    priority.textContent = priorityNames[task.priority];
+    priority.textContent =
+        priorityNames[task.priority] || "Medium Priority";
 
     // Task Title
     const title = document.createElement("h4");
+
     title.textContent = task.title;
 
     // Action Buttons Container
     const actions = document.createElement("div");
+
     actions.className = "task-card-actions";
 
     // Move Left Button
     const leftButton = document.createElement("button");
 
     leftButton.type = "button";
+
     leftButton.dataset.action = "move-left";
+
     leftButton.dataset.id = task.id;
+
     leftButton.title = "Move left";
+
     leftButton.setAttribute("aria-label", "Move task left");
 
     leftButton.innerHTML =
@@ -91,9 +161,13 @@ function createTaskCard(task) {
     const rightButton = document.createElement("button");
 
     rightButton.type = "button";
+
     rightButton.dataset.action = "move-right";
+
     rightButton.dataset.id = task.id;
+
     rightButton.title = "Move right";
+
     rightButton.setAttribute("aria-label", "Move task right");
 
     rightButton.innerHTML =
@@ -105,9 +179,13 @@ function createTaskCard(task) {
     const editButton = document.createElement("button");
 
     editButton.type = "button";
+
     editButton.dataset.action = "edit";
+
     editButton.dataset.id = task.id;
+
     editButton.title = "Edit task";
+
     editButton.setAttribute("aria-label", "Edit task");
 
     editButton.innerHTML =
@@ -117,7 +195,9 @@ function createTaskCard(task) {
     const deleteButton = document.createElement("button");
 
     deleteButton.type = "button";
+
     deleteButton.dataset.action = "delete";
+
     deleteButton.dataset.id = task.id;
 
     deleteButton.innerHTML =
@@ -134,7 +214,9 @@ function createTaskCard(task) {
     card.append(priority, title, actions);
 
     return card;
+
 }
+
 
 // =====================================
 // 4. RENDER TASKS
@@ -144,7 +226,9 @@ function render() {
 
     // Clear All Columns
     Object.values(columns).forEach(column => {
+
         column.innerHTML = "";
+
     });
 
     // Search Filter
@@ -153,7 +237,9 @@ function render() {
         .toLowerCase();
 
     const visibleTasks = tasks.filter(task =>
+
         task.title.toLowerCase().includes(searchTerm)
+
     );
 
     // Display Tasks
@@ -161,7 +247,11 @@ function render() {
 
         const card = createTaskCard(task);
 
-        columns[task.status].appendChild(card);
+        if (columns[task.status]) {
+
+            columns[task.status].appendChild(card);
+
+        }
 
     });
 
@@ -179,12 +269,15 @@ function render() {
                 : "No tasks here yet.";
 
             column.appendChild(message);
+
         }
 
     });
 
     updateDashboard();
+
 }
+
 
 // =====================================
 // 5. UPDATE DASHBOARD
@@ -267,6 +360,7 @@ function updateDashboard() {
         : (doingTasks / totalTasks) * 100;
 
     const todoEnd = todoPercentage;
+
     const doingEnd = todoPercentage + doingPercentage;
 
     const chart = document.getElementById("completion-chart");
@@ -278,7 +372,9 @@ function updateDashboard() {
             #63a5df ${todoEnd}% ${doingEnd}%,
             #8061dc ${doingEnd}% 100%
         )`;
+
 }
+
 
 // =====================================
 // 6. ADD NEW TASK
@@ -289,6 +385,7 @@ taskForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const title = titleInput.value.trim();
+
     const priority = priorityInput.value;
 
     if (title === "") {
@@ -298,6 +395,7 @@ taskForm.addEventListener("submit", function(event) {
         titleInput.focus();
 
         return;
+
     }
 
     if (!priority) {
@@ -307,22 +405,31 @@ taskForm.addEventListener("submit", function(event) {
         priorityInput.focus();
 
         return;
+
     }
 
     const newTask = {
+
         id: Date.now(),
+
         title: title,
+
         priority: priority,
+
         status: "todo"
+
     };
 
     tasks.push(newTask);
+
+    saveTasks();
 
     taskForm.reset();
 
     render();
 
 });
+
 
 // =====================================
 // 7. EVENT DELEGATION
@@ -385,6 +492,7 @@ board.addEventListener("click", function(event) {
             alert("Task title cannot be empty.");
 
             return;
+
         }
 
         task.title = updatedTitle.trim();
@@ -406,9 +514,12 @@ board.addEventListener("click", function(event) {
 
     }
 
+    saveTasks();
+
     render();
 
 });
+
 
 // =====================================
 // 8. SEARCH TASKS
@@ -420,8 +531,103 @@ searchInput.addEventListener("input", function() {
 
 });
 
+
 // =====================================
-// 9. INITIAL RENDER
+// 9. IMPORT SAMPLE TASKS FROM API
+// =====================================
+
+importButton.addEventListener("click", async function() {
+
+    // Loading state
+    importButton.disabled = true;
+
+    importButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Importing...';
+
+    importMessage.textContent = "";
+
+    importMessage.style.color = "#555";
+
+    try {
+
+        // Fetch API Data
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos?_limit=5"
+        );
+
+        // Check Response
+        if (!response.ok) {
+
+            throw new Error("Unable to fetch sample tasks.");
+
+        }
+
+        // Convert Response to JSON
+        const data = await response.json();
+
+        // Validate API Data
+        if (!Array.isArray(data) || data.length === 0) {
+
+            throw new Error("No sample tasks were received.");
+
+        }
+
+        // Convert API Data into TaskFlow Format
+        const importedTasks = data.map(item => {
+
+            return {
+
+                id: Date.now() + item.id,
+
+                title: item.title,
+
+                priority: "medium",
+
+                status: item.completed ? "done" : "todo"
+
+            };
+
+        });
+
+        // Add Imported Tasks
+        tasks.push(...importedTasks);
+
+        // Save Imported Tasks
+        saveTasks();
+
+        // Update Board
+        render();
+
+        // Success Message
+        importMessage.textContent =
+            `${importedTasks.length} sample tasks imported successfully!`;
+
+        importMessage.style.color = "green";
+
+    } catch (error) {
+
+        console.error("Import Error:", error);
+
+        importMessage.textContent =
+            "Unable to import tasks. Please check your internet connection and try again.";
+
+        importMessage.style.color = "red";
+
+    } finally {
+
+        // Restore Button
+        importButton.disabled = false;
+
+        importButton.innerHTML =
+            '<i class="fa-solid fa-cloud-arrow-down"></i> Import Sample Tasks';
+
+    }
+
+});
+
+
+// =====================================
+// 10. INITIAL RENDER
 // =====================================
 
 render();
