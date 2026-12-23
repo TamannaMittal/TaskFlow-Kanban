@@ -1,7 +1,7 @@
 
- // =====================================
- // 1. TASK DATA + LOCAL STORAGE
- // =====================================
+// =====================================
+// 1. TASK DATA + LOCAL STORAGE
+// =====================================
 
 const STORAGE_KEY = "taskflow-tasks";
 
@@ -15,34 +15,18 @@ function loadTasks() {
 
         if (savedTasks !== null) {
 
-            tasks = JSON.parse(savedTasks);
+            const parsedTasks = JSON.parse(savedTasks);
 
-            if (!Array.isArray(tasks)) {
-                tasks = [];
-            }
+            tasks = Array.isArray(parsedTasks)
+                ? parsedTasks
+                : [];
 
         } else {
 
-            tasks = [
-                {
-                    id: 1,
-                    title: "Complete HTML Structure",
-                    priority: "high",
-                    status: "todo"
-                },
-                {
-                    id: 2,
-                    title: "Design Dashboard UI",
-                    priority: "medium",
-                    status: "doing"
-                },
-                {
-                    id: 3,
-                    title: "Create README File",
-                    priority: "low",
-                    status: "done"
-                }
-            ];
+            // Start with an empty array
+            // when no saved tasks exist
+
+            tasks = [];
 
         }
 
