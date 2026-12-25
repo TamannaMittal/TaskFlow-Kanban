@@ -71,6 +71,12 @@ A modern and responsive Kanban task management dashboard built using HTML, CSS, 
 ### Week 2 – Delete Task
 ![Delete Task](screenshots/delete%20task.png)
 
+### Week 3 – API Task Import
+![API Task Import](screenshots/api-import.png)
+
+### Week 3 – Live Task Search
+![Live Task Search](screenshots/live-search.png)
+
 ## 📁 Project Structure
 
 ```text
@@ -85,9 +91,11 @@ TaskFlow-Kanban/
     ├── dashboard.png
     ├── kanban-board.png
     ├── dynamic-rendering.png
-    ├── add-task.png
-    ├── task-management.png
-    └── delete-task.png
+    ├── add task.png
+    ├── task management.png
+    ├── delete task.png
+    ├── api-import.png
+    └── live-search.png
 ```
 
 ## 🚀 Getting Started
